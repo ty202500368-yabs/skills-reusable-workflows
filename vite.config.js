@@ -8,6 +8,11 @@ export default defineConfig({
     environment: "jsdom",
     globals: true,
     setupFiles: "./src/test/setup.js",
+    environmentOptions: {
+      jsdom: {
+        url: "http://localhost/",
+      },
+    },
     coverage: {
       provider: "v8",
       reporter: ["text", "lcov", "html", "json-summary"],
