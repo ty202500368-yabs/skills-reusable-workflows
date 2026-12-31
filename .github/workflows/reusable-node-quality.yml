@@ -13,40 +13,40 @@ on:
 permissions:
   contents: read
 
-    jobs:
-      lint:
-        name: Lint
-        runs-on: ubuntu-latest
-        steps:
-        - uses: actions/checkout@v6
-        - uses: actions/setup-node@v6
-            with:
-            node-version: ${{ inputs.node-version }}
-            cache: npm
-        - run: npm ci
-        - run: npm run lint
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ inputs.node-version }}
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
 
-      tests:
-        name: Tests with Coverage
-        runs-on: ubuntu-latest
-        steps:
-        - uses: actions/checkout@v6
-        - uses: actions/setup-node@v6
-            with:
-            node-version: ${{ inputs.node-version }}
-            cache: npm
-        - run: npm ci
-        - run: npm run test:coverage
+  tests:
+    name: Tests with Coverage
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ inputs.node-version }}
+          cache: npm
+      - run: npm ci
+      - run: npm run test:coverage
 
-      e2e:
-        name: E2E Tests with Playwright
-        runs-on: ubuntu-latest
-        steps:
-        - uses: actions/checkout@v6
-        - uses: actions/setup-node@v6
-            with:
-            node-version: ${{ inputs.node-version }}
-            cache: npm
-        - run: npm ci
-        - run: npx playwright install --with-deps chromium
-        - run: npm run test:e2e
+  e2e:
+    name: E2E Tests with Playwright
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ inputs.node-version }}
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
